@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-064444-6308-StarUniquelyMaximizesSubtreeRootModulus",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$, Brown and Mol conjecture that the star $K_{1,n-1}$ is, up to graph isomorphism, the unique tree of order $n$ with a subtree root of maximum modulus among the subtree roots of all trees of order $n$.\n\nPrecisely, for every $n\\ge 2$, there exists $w\\in\\mathbb{C}$ with $\\Phi_{K_{1,n-1}}(w)=0$ such that for every tree $T$ of order $n$ and every $z\\in\\mathbb{C}$ with $\\Phi_T(z)=0$,\n$$\n|z|\\le |w|,\\qquad |z|=|w|\\Longrightarrow T\\cong K_{1,n-1}.\n$$",
+          "title": "The star uniquely attains the largest subtree root modulus",
+          "value": "The conjecture identifies which tree attains the largest modulus of a subtree root at each fixed order and asks for uniqueness up to graph isomorphism."
+        },
+        "zh": {
+          "statement": "Brown 与 Mol 猜想，对每个整数 $n\\ge 2$，在所有 $n$ 阶树的子树根中，星形树 $K_{1,n-1}$ 能取得最大的模长，并且是唯一能取得该模长的树（按图同构计）。\n\n具体来说，对每个 $n\\ge 2$，都存在 $w\\in\\mathbb{C}$ 满足 $\\Phi_{K_{1,n-1}}(w)=0$，使得对任意 $n$ 阶树 $T$ 和任意满足 $\\Phi_T(z)=0$ 的 $z\\in\\mathbb{C}$，都有\n$$\n|z|\\le |w|,\\qquad |z|=|w|\\Longrightarrow T\\cong K_{1,n-1}.\n$$",
+          "title": "星形树唯一达到子树根的最大模长",
+          "value": "该猜想要确定在每个固定阶数下哪种树的子树根能取得最大的模长，并要求达到极值的树在图同构意义下唯一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jason I. Brown",
+          "Lucas Mol"
+        ],
+        "locator": "On the roots of the subtree polynomial, first arXiv version, section four, opening paragraph on page fourteen",
+        "path": "README.md",
+        "prior_credit": "Jason I. Brown and Lucas Mol stated the conjecture and reported checking it for tree orders up to eighteen.",
+        "revision": "c83cb88b915a2073e8c86bdfc58c291aa6f2c30f",
+        "sha256": "b029881c7cc4f0086f9e97de6c3d52f160e2fdeb6237ca21c9d645a4b23dfa32"
+      },
+      "state": "preparing",
+      "target_digest": "5b3ac367b222f9e3a3e41a4c724a1739ac09c2029fdf172ef180dd7abe5d7ad5"
+    }
+  }
 }
