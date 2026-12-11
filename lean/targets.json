@@ -24,6 +24,30 @@
           "value": "该猜想要确定在每个固定阶数下哪种树的子树根能取得最大的模长，并要求达到极值的树在图同构意义下唯一。"
         }
       },
+      "review": {
+        "boundary_cases": "At order two the edge is the only tree class and either vertex can be a center. At order one the singleton has only the zero root, so allowing that convention adds a tautology. Zero is included for all admissible orders.",
+        "correspondence": {
+          "conclusion": "A complex root of the star attains the upper bound for all competitor roots. Every competitor attaining it belongs to the star isomorphism class.",
+          "correspondence": "Finite vertex types encode all finite trees up to relabeling. The coefficients are recovered by grouping the set sum by cardinality, and star isomorphism is expressed by the existence of a center and the characteristic adjacency relation.",
+          "definitions": "Section one defines the subtree polynomial by counting connected induced subgraphs by order and gives the explicit star polynomial. The target sums over the corresponding nonempty vertex sets.",
+          "hypotheses": "The order is at least two. Competitors are finite simple trees of exactly that order, and a comparison is made for each complex zero of the corresponding polynomial.",
+          "reviewer": "site-review-7kznwpvV9lnbCQ5hwYY5c7KSs3sqMjPA30a9BpuNW1c",
+          "scope": "The goal includes all admissible orders and equality classification. The order-dependent disk, translated annulus, and real and complex root closure questions in the same section have separate source statements.",
+          "source_statement": "Brown and Mol conjecture in the opening paragraph on page fourteen that the star uniquely attains the greatest subtree-root modulus among all trees of each fixed order."
+        },
+        "dependencies": "The frozen file imports Mathlib for finite graphs, finite sets and complex numbers. The authorial subtree definition and star formula are on page one of the pinned paper.",
+        "domains": "Orders are natural numbers, graphs are simple graphs over finite vertex types, polynomial inputs are complex, and the associated moduli are real.",
+        "evidence": {
+          "audit_sha256": "01940650096322b581f5cb97a6123c51c22652565f08f0453e7b3c2cb33854c0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "492ea099b6fb04c0ae196f54ec7f63538da6930a5afcdb35049735a3dfaa87bc"
+        },
+        "nonvacuity": "For every admissible order the star exists. Its complex subtree polynomial has a nonzero root because its remaining factor after removing the input is nonconstant and has nonzero constant term.",
+        "preparer": "site-publication-c83cb88b915a2073e8c86bdfc58c291aa6f2c30f",
+        "reviewer": "site-review-7kznwpvV9lnbCQ5hwYY5c7KSs3sqMjPA30a9BpuNW1c",
+        "source_sha256": "b029881c7cc4f0086f9e97de6c3d52f160e2fdeb6237ca21c9d645a4b23dfa32",
+        "target_digest": "5b3ac367b222f9e3a3e41a4c724a1739ac09c2029fdf172ef180dd7abe5d7ad5"
+      },
       "source": {
         "authors": [
           "Jason I. Brown",
@@ -35,7 +59,7 @@
         "revision": "c83cb88b915a2073e8c86bdfc58c291aa6f2c30f",
         "sha256": "b029881c7cc4f0086f9e97de6c3d52f160e2fdeb6237ca21c9d645a4b23dfa32"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b3ac367b222f9e3a3e41a4c724a1739ac09c2029fdf172ef180dd7abe5d7ad5"
     }
   }
