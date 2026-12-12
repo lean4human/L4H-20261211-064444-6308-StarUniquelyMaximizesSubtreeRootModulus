@@ -32,11 +32,11 @@
         "locator": "On the roots of the subtree polynomial, first arXiv version, section four, opening paragraph on page fourteen",
         "path": "README.md",
         "prior_credit": "Jason I. Brown and Lucas Mol stated the conjecture and reported checking it for tree orders up to eighteen.",
-        "revision": "c83cb88b915a2073e8c86bdfc58c291aa6f2c30f",
-        "sha256": "b029881c7cc4f0086f9e97de6c3d52f160e2fdeb6237ca21c9d645a4b23dfa32"
+        "revision": "ced45db61838ec830624c5dd88335f7b6ad6f2ae",
+        "sha256": "ded3b28ad1bb2c0c42bb9b680e3e29bcfbcdcefc44a6fa78b4126f16c525833b"
       },
       "state": "preparing",
-      "target_digest": "5b3ac367b222f9e3a3e41a4c724a1739ac09c2029fdf172ef180dd7abe5d7ad5"
+      "target_digest": "df65c93f3c942746afc72d10b4fec2fc181252f1618f59480c8ef3d8ab444aec"
     }
   }
 }
