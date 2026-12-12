@@ -31,3 +31,22 @@ The portal freezes the statement below and registers the exact [Lean target](../
     $$
     \Phi_{K_{1,n-1}}(x)=x(1+x)^{n-1}+(n-1)x.
     $$
+
+## Source attribution
+
+Authors: Jason I. Brown, Lucas Mol
+
+Location: On the roots of the subtree polynomial, first arXiv version, section four, opening paragraph on page fourteen
+
+Jason I. Brown and Lucas Mol stated the conjecture and reported checking it for tree orders up to eighteen.
+
+Previous manuscript commit: `c83cb88b915a2073e8c86bdfc58c291aa6f2c30f`
+
+## 中文题面
+
+Brown 与 Mol 猜想，对每个整数 $n\ge 2$，在所有 $n$ 阶树的子树根中，星形树 $K_{1,n-1}$ 能取得最大的模长，并且是唯一能取得该模长的树（按图同构计）。
+
+具体来说，对每个 $n\ge 2$，都存在 $w\in\mathbb{C}$ 满足 $\Phi_{K_{1,n-1}}(w)=0$，使得对任意 $n$ 阶树 $T$ 和任意满足 $\Phi_T(z)=0$ 的 $z\in\mathbb{C}$，都有
+$$
+|z|\le |w|,\qquad |z|=|w|\Longrightarrow T\cong K_{1,n-1}.
+$$

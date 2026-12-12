@@ -11,8 +11,8 @@ def wishpool_target_prop : Prop := by
               let subtreeValue : ℂ :=
                 Finset.sum
                   ((Finset.univ : Finset V).powerset.filter
-                    (fun s => s.Nonempty ∧ (T.induce (↑s : Set V)).Connected))
-                  (fun s => z ^ s.card)
+                    (fun (s : Finset V) => s.Nonempty ∧ (T.induce (↑s : Set V)).Connected))
+                  (fun (s : Finset V) => z ^ s.card)
               subtreeValue = 0 →
                 ‖z‖ ≤ ‖w‖ ∧
                   (‖z‖ = ‖w‖ →
