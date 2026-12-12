@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order two the edge is the only tree up to isomorphism. At order one the analogous assertion holds for the singleton tree with sole root zero.",
+      "clause": "order-and-tree-domain",
+      "conclusion": "Every eligible graph and root falls under the comparison and equality conditions for the same witness at the chosen order.",
+      "definitions": "The finite vertex type supplies the vertex set. The simple graph gives undirected adjacency with no loops, and the cardinality gives the tree order.",
+      "dependencies": "Mathlib provides finite types, vertex cardinality and the tree predicate. Relabeling the vertices preserves cardinality, adjacency and the root set.",
+      "hypotheses": "The order is at least two. The graph must be a tree and its finite vertex type must have exactly the chosen cardinality.",
+      "nonvacuity": "For every eligible order the star on that many vertices supplies an instance of the domain.",
+      "quantifiers": "The natural number for the order is chosen first. The comparison covers every finite vertex type, every tree on it of that order, and every complex candidate root.",
+      "scope_and_credit": "This is the all-orders range of the conjecture in the opening paragraph on page fourteen of Brown and Mol, read with the star family and adjacent order convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes no constant term. Every singleton contributes a term of degree one, and the whole vertex set contributes the leading term.",
+      "clause": "subtree-polynomial",
+      "conclusion": "Grouping the evaluation sum by cardinality gives the polynomial in which each coefficient counts the subtrees of that size.",
+      "definitions": "The powerset lists each subset once. The filter retains precisely the nonempty subsets that induce connected graphs, and the exponent is the subset size.",
+      "dependencies": "Finite-set powersets, induced-graph connectedness and cardinality implement the summands. Both lambda parameters are explicitly finite sets in the replacement.",
+      "hypotheses": "The graph is finite and a tree, so its subtrees are exactly the connected induced subgraphs used in the source definition.",
+      "nonvacuity": "A tree of order at least two has a nonempty full vertex set that passes the filter, so the sum represents a nonzero monic polynomial.",
+      "quantifiers": "For each eligible tree and each complex evaluation point the sum ranges over all finite subsets of its vertex set.",
+      "scope_and_credit": "The counting convention is Brown and Mol’s definition on page one, with the connected induced subgraph terminology confirmed on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the polynomial is the product of the variable and the variable plus two, so the edge supplies a nonzero root as well as zero.",
+      "clause": "attained-star-root",
+      "conclusion": "The witness satisfies the displayed star polynomial equation and therefore attains its modulus as a root of a tree of the chosen order.",
+      "definitions": "The explicit polynomial is the star formula on page one. Its power term counts subtrees containing the center, and its linear term counts singleton leaves.",
+      "dependencies": "The formula requires only natural subtraction, natural exponentiation and arithmetic over the complex numbers in the Lean statement.",
+      "hypotheses": "The natural predecessor of the order gives the number of leaves and supplies both the exponent and the coefficient after casting to the complex numbers.",
+      "nonvacuity": "The star exists at every chosen order. Its polynomial is monic and divisible by the variable, so its complex root set is nonempty and finite.",
+      "quantifiers": "Each order at least two has one chosen complex witness, used for every later comparison at that order.",
+      "scope_and_credit": "Brown and Mol give the polynomial on page one and propose the star as the unique extremizing isomorphism class on page fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is included because every counted subset has positive size. The complex quantifier also covers nonreal roots.",
+      "clause": "all-complex-roots",
+      "conclusion": "Each candidate root enters both the absolute upper bound and the classification of the equality case.",
+      "definitions": "A subtree root is a zero of the complex evaluation of the polynomial defined by the connected-set sum.",
+      "dependencies": "The complex evaluation uses the finite-set sum already defined in the target and equality with complex zero.",
+      "hypotheses": "A comparison is required precisely when the subtree polynomial evaluates to zero for the candidate point in the given tree.",
+      "nonvacuity": "Every tree in the stated domain has the zero root. The special case of a star also includes the chosen witness as a root.",
+      "quantifiers": "The candidate point ranges over all complex numbers after the order, witness and arbitrary same-order tree have been selected.",
+      "scope_and_credit": "The page two terminology defines subtree roots as roots of the subtree polynomial. The page fourteen conjecture compares their complex moduli.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is inclusive, so a root whose modulus equals the witness enters the equality clause. The zero root is also covered.",
+      "clause": "modulus-upper-bound",
+      "conclusion": "Every eligible root has modulus at most the witness modulus. The witness itself belongs to the class being compared and attains this bound.",
+      "definitions": "The complex norm is the modulus measured from the origin, and the right-hand side is the modulus of the witnessed star root.",
+      "dependencies": "Mathlib’s complex norm and the usual real order give the direct comparison of the two moduli.",
+      "hypotheses": "The norm comparison applies to roots of the subtree polynomial on every tree satisfying the fixed order and tree hypotheses.",
+      "nonvacuity": "The star realizes the witnessed value, so the target requires a maximum achieved by a tree of that order.",
+      "quantifiers": "The single witness for the order is chosen before the universal quantifiers over all same-order trees and roots.",
+      "scope_and_credit": "The unnumbered paragraph on page fourteen asks for the actual maximum at each order. The origin-centered disk of Conjecture Four dot One supplies a different bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either endpoint can be chosen as center for the two-vertex edge. The uniqueness assertion concerns the graph isomorphism class.",
+      "clause": "unique-extremizing-tree",
+      "conclusion": "Every extremizing tree is isomorphic to the star. Relabeling a star preserves its polynomial and supplies the same extremizing isomorphism class.",
+      "definitions": "The center is adjacent to all other vertices and the adjacency equivalence excludes edges between leaves, giving exactly a star on the stated cardinality.",
+      "dependencies": "The adjacency equivalence with one designated vertex characterizes the star among finite simple graphs of the given cardinality.",
+      "hypotheses": "This implication uses the polynomial root condition and equality of its modulus with the witness modulus at the same order.",
+      "nonvacuity": "The witnessed root of the star provides an equality case, so the classification applies to an actual extremizing graph.",
+      "quantifiers": "For every eligible tree and root, equality of the two moduli implies existence of a center in that tree. The adjacency test covers every pair of vertices.",
+      "scope_and_credit": "The wording on page fourteen assigns the unique extremal tree conjecture to Brown and Mol. Their reported checks through order eighteen give finite evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db1bc55458221cd310fe6ecce6a2700f7a7886f8c5a0d5249c78b2150bd3fae5",
+  "repository": "lean4human/L4H-20261211-064444-6308-StarUniquelyMaximizesSubtreeRootModulus",
+  "reviewer_operation": "site-review-vWxqgvpDa_xz9IHrS0Xl0bGYnpJ3zpk-5MzBR2L42eA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages one and two supply the finite-tree subtree polynomial, its star specialization and the meaning of a subtree root. The first paragraph on page fourteen of Brown and Mol’s first arXiv version asserts the star’s attained same-order maximum and uniqueness, and conjectures the full order range. The six clauses account for the tree domain, connected-set count, star witness, all complex roots, upper bound and equality classification. The adjacent context starts the star family at order two, and its singleton extension is immediate.",
+  "source_digest": "ded3b28ad1bb2c0c42bb9b680e3e29bcfbcdcefc44a6fa78b4126f16c525833b",
+  "target_id": "proposition"
+}

@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 2$, Brown and Mol conjecture that the star $K_{1,n-1}$ is, up to graph isomorphism, the unique tree of order $n$ with a subtree root of maximum modulus among the subtree roots of all trees of order $n$.",
+      "id": "order-and-tree-domain",
+      "lean_fragment": "    ∀ (n : ℕ), 2 ≤ n →\n      ∃ w : ℂ,\n        w * (1 + w) ^ (n - 1) + ((n - 1 : ℕ) : ℂ) * w = 0 ∧\n          ∀ (V : Type) [Fintype V] (T : SimpleGraph V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Trees are finite, simple, and undirected. The order of a tree $T$ is its number of vertices $|V(T)|$. For each $k$ from $1$ to $|V(T)|$, let $s_k(T)$ count the vertex subsets of size $k$ whose induced subgraph is connected. Each subset is counted once. The subtree polynomial is\n$$\n\\Phi_T(x)=\\sum_{k=1}^{|V(T)|} s_k(T)x^k.\n$$",
+      "id": "subtree-polynomial",
+      "lean_fragment": "            T.IsTree → Fintype.card V = n → ∀ z : ℂ,\n              let subtreeValue : ℂ :=\n                Finset.sum\n                  ((Finset.univ : Finset V).powerset.filter\n                    (fun (s : Finset V) => s.Nonempty ∧ (T.induce (↑s : Set V)).Connected))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The star $K_{1,n-1}$ has a center joined to its $n-1$ leaves and no other edges. Its subtree polynomial is\n$$\n\\Phi_{K_{1,n-1}}(x)=x(1+x)^{n-1}+(n-1)x.\n$$",
+      "id": "attained-star-root",
+      "lean_fragment": "      ∃ w : ℂ,\n        w * (1 + w) ^ (n - 1) + ((n - 1 : ℕ) : ℂ) * w = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subtree root is any complex root of this polynomial, including $0$.",
+      "id": "all-complex-roots",
+      "lean_fragment": "          ∀ (V : Type) [Fintype V] (T : SimpleGraph V),\n            T.IsTree → Fintype.card V = n → ∀ z : ℂ,\n              let subtreeValue : ℂ :=\n                Finset.sum\n                  ((Finset.univ : Finset V).powerset.filter\n                    (fun (s : Finset V) => s.Nonempty ∧ (T.induce (↑s : Set V)).Connected))\n                  (fun (s : Finset V) => z ^ s.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Precisely, for every $n\\ge 2$, there exists $w\\in\\mathbb{C}$ with $\\Phi_{K_{1,n-1}}(w)=0$ such that for every tree $T$ of order $n$ and every $z\\in\\mathbb{C}$ with $\\Phi_T(z)=0$,\n$$\n|z|\\le |w|,\\qquad |z|=|w|\\Longrightarrow T\\cong K_{1,n-1}.\n$$",
+      "id": "modulus-upper-bound",
+      "lean_fragment": "                  (fun (s : Finset V) => z ^ s.card)\n              subtreeValue = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Precisely, for every $n\\ge 2$, there exists $w\\in\\mathbb{C}$ with $\\Phi_{K_{1,n-1}}(w)=0$ such that for every tree $T$ of order $n$ and every $z\\in\\mathbb{C}$ with $\\Phi_T(z)=0$,\n$$\n|z|\\le |w|,\\qquad |z|=|w|\\Longrightarrow T\\cong K_{1,n-1}.\n$$",
+      "id": "unique-extremizing-tree",
+      "lean_fragment": "                ‖z‖ ≤ ‖w‖ ∧\n                  (‖z‖ = ‖w‖ →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ced45db61838ec830624c5dd88335f7b6ad6f2ae",
+  "reading": {
+    "en": {
+      "contribution": "The formal target counts connected induced vertex sets by size. It requires a root of the star whose modulus bounds the modulus of every root of every tree of the same order, with equality forcing the tree to be a star up to isomorphism.",
+      "credit": "Jason I. Brown and Lucas Mol proposed this conjecture in the opening paragraph on page fourteen of the first arXiv version of On the roots of the subtree polynomial, published in October 2018. They reported checking the conjecture for tree orders up to eighteen.",
+      "motivation": "At each fixed tree order, the conjecture asks which tree attains the largest modulus of a subtree root and whether its isomorphism class is unique.",
+      "statement": "For every integer $n\\ge 2$, Brown and Mol conjecture that the star $K_{1,n-1}$ is, up to graph isomorphism, the unique tree of order $n$ with a subtree root of maximum modulus among the subtree roots of all trees of order $n$.\n\nPrecisely, for every $n\\ge 2$, there exists $w\\in\\mathbb{C}$ with $\\Phi_{K_{1,n-1}}(w)=0$ such that for every tree $T$ of order $n$ and every $z\\in\\mathbb{C}$ with $\\Phi_T(z)=0$,\n$$\n|z|\\le |w|,\\qquad |z|=|w|\\Longrightarrow T\\cong K_{1,n-1}.\n$$",
+      "title": "The star uniquely attains the largest subtree root modulus"
+    },
+    "zh": {
+      "contribution": "形式化按顶点数统计诱导出连通子图的顶点集，并要求星形树的某个根给出所有同阶树的根模上界。若某棵树有根达到上界，则这棵树与星形树同构。",
+      "credit": "Jason I. Brown 与 Lucas Mol 于二〇一八年十月在《On the roots of the subtree polynomial》的首版预印本第四节第十四页首段提出该猜想。两位作者报告已核验至十八阶。",
+      "motivation": "这个猜想问，在每个固定的树阶数下，哪种树有模长最大的子树根，以及达到最大模长的树在图同构意义下是否唯一。",
+      "statement": "Brown 与 Mol 猜想，对每个整数 $n\\ge 2$，在所有 $n$ 阶树的子树根中，星形树 $K_{1,n-1}$ 能取得最大的模长，并且是唯一能取得该模长的树（按图同构计）。\n\n具体来说，对每个 $n\\ge 2$，都存在 $w\\in\\mathbb{C}$ 满足 $\\Phi_{K_{1,n-1}}(w)=0$，使得对任意 $n$ 阶树 $T$ 和任意满足 $\\Phi_T(z)=0$ 的 $z\\in\\mathbb{C}$，都有\n$$\n|z|\\le |w|,\\qquad |z|=|w|\\Longrightarrow T\\cong K_{1,n-1}.\n$$",
+      "title": "星形树唯一达到子树根的最大模长"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-064444-6308-StarUniquelyMaximizesSubtreeRootModulus",
+  "review_scope": {
+    "boundary_cases": "The lower order is two, where either endpoint can serve as the center. The polynomial has no constant term, so zero is a root throughout. The one-vertex extension would hold trivially.",
+    "correspondence": {
+      "conclusion": "At each order a root of the star attains the common upper bound on modulus. Equality for a root of another tree identifies its graph isomorphism class as the star.",
+      "correspondence": "The finite-set powerset implements the coefficient count as a direct evaluation. The displayed star formula provides the witness, and the center adjacency test is equivalent to the stated graph isomorphism.",
+      "definitions": "Pages one and two define subtrees as connected induced subgraphs, count them by size, give the explicit star polynomial and define a subtree root as a root of that polynomial.",
+      "hypotheses": "The order is at least two. The comparison ranges over finite simple undirected trees of exactly that order and over every complex zero of their subtree polynomials.",
+      "reviewer": "site-review-vWxqgvpDa_xz9IHrS0Xl0bGYnpJ3zpk-5MzBR2L42eA",
+      "scope": "The target captures the entire unnumbered conjecture at the top of page fourteen. The surrounding origin-centered disk, translated annulus and closure questions have separate mathematical conclusions.",
+      "source_statement": "Brown and Mol’s first arXiv version asks in the first paragraph of page fourteen whether the star is the unique same-order tree attaining the greatest subtree-root modulus, for every order."
+    },
+    "dependencies": "The target uses Mathlib finite sets, finite types, simple graphs, connectedness, complex arithmetic and norms. The paper supplies the counting convention and the explicit star polynomial.",
+    "domains": "The order and subset sizes are natural numbers. The vertices form a finite type, the graphs are finite simple trees, and polynomial evaluations take place over the complex numbers.",
+    "nonvacuity": "For each order the star is a tree in the domain and its nonzero monic polynomial has a finite nonempty root set. Any star root chosen by the target must bound all eligible roots and itself realizes the bound.",
+    "preparer": "site-publication-ced45db61838ec830624c5dd88335f7b6ad6f2ae",
+    "reviewer": "site-review-vWxqgvpDa_xz9IHrS0Xl0bGYnpJ3zpk-5MzBR2L42eA",
+    "source_sha256": "ded3b28ad1bb2c0c42bb9b680e3e29bcfbcdcefc44a6fa78b4126f16c525833b",
+    "target_digest": "df65c93f3c942746afc72d10b4fec2fc181252f1618f59480c8ef3d8ab444aec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason I. Brown",
+      "Lucas Mol"
+    ],
+    "locator": "On the roots of the subtree polynomial, first arXiv version, section four, opening paragraph on page fourteen",
+    "path": "README.md",
+    "prior_credit": "Jason I. Brown and Lucas Mol stated the conjecture and reported checking it for tree orders up to eighteen.",
+    "revision": "ced45db61838ec830624c5dd88335f7b6ad6f2ae",
+    "sha256": "ded3b28ad1bb2c0c42bb9b680e3e29bcfbcdcefc44a6fa78b4126f16c525833b"
+  },
+  "source_digest": "ded3b28ad1bb2c0c42bb9b680e3e29bcfbcdcefc44a6fa78b4126f16c525833b",
+  "sources": {
+    "README.md": {
+      "sha256": "ded3b28ad1bb2c0c42bb9b680e3e29bcfbcdcefc44a6fa78b4126f16c525833b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ), 2 ≤ n →\n      ∃ w : ℂ,\n        w * (1 + w) ^ (n - 1) + ((n - 1 : ℕ) : ℂ) * w = 0 ∧\n          ∀ (V : Type) [Fintype V] (T : SimpleGraph V),\n            T.IsTree → Fintype.card V = n → ∀ z : ℂ,\n              let subtreeValue : ℂ :=\n                Finset.sum\n                  ((Finset.univ : Finset V).powerset.filter\n                    (fun (s : Finset V) => s.Nonempty ∧ (T.induce (↑s : Set V)).Connected))\n                  (fun (s : Finset V) => z ^ s.card)\n              subtreeValue = 0 →\n                ‖z‖ ≤ ‖w‖ ∧\n                  (‖z‖ = ‖w‖ →\n                    ∃ c : V, ∀ u v : V, T.Adj u v ↔ u ≠ v ∧ (u = c ∨ v = c))\n",
+    "state": "preparing",
+    "target_digest": "df65c93f3c942746afc72d10b4fec2fc181252f1618f59480c8ef3d8ab444aec"
+  },
+  "target_id": "proposition"
+}
