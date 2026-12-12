@@ -24,6 +24,30 @@
           "value": "该猜想要确定在每个固定阶数下哪种树的子树根能取得最大的模长，并要求达到极值的树在图同构意义下唯一。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower order is two, where either endpoint can serve as the center. The polynomial has no constant term, so zero is a root throughout. The one-vertex extension would hold trivially.",
+        "correspondence": {
+          "conclusion": "At each order a root of the star attains the common upper bound on modulus. Equality for a root of another tree identifies its graph isomorphism class as the star.",
+          "correspondence": "The finite-set powerset implements the coefficient count as a direct evaluation. The displayed star formula provides the witness, and the center adjacency test is equivalent to the stated graph isomorphism.",
+          "definitions": "Pages one and two define subtrees as connected induced subgraphs, count them by size, give the explicit star polynomial and define a subtree root as a root of that polynomial.",
+          "hypotheses": "The order is at least two. The comparison ranges over finite simple undirected trees of exactly that order and over every complex zero of their subtree polynomials.",
+          "reviewer": "site-review-vWxqgvpDa_xz9IHrS0Xl0bGYnpJ3zpk-5MzBR2L42eA",
+          "scope": "The target captures the entire unnumbered conjecture at the top of page fourteen. The surrounding origin-centered disk, translated annulus and closure questions have separate mathematical conclusions.",
+          "source_statement": "Brown and Mol’s first arXiv version asks in the first paragraph of page fourteen whether the star is the unique same-order tree attaining the greatest subtree-root modulus, for every order."
+        },
+        "dependencies": "The target uses Mathlib finite sets, finite types, simple graphs, connectedness, complex arithmetic and norms. The paper supplies the counting convention and the explicit star polynomial.",
+        "domains": "The order and subset sizes are natural numbers. The vertices form a finite type, the graphs are finite simple trees, and polynomial evaluations take place over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "74b265797a461da58c0d887cc2022b3b10f06432ab3b018a06d43ee61a65eb3d",
+          "owner_pull_request": 2,
+          "proposal_sha256": "db1bc55458221cd310fe6ecce6a2700f7a7886f8c5a0d5249c78b2150bd3fae5"
+        },
+        "nonvacuity": "For each order the star is a tree in the domain and its nonzero monic polynomial has a finite nonempty root set. Any star root chosen by the target must bound all eligible roots and itself realizes the bound.",
+        "preparer": "site-publication-ced45db61838ec830624c5dd88335f7b6ad6f2ae",
+        "reviewer": "site-review-vWxqgvpDa_xz9IHrS0Xl0bGYnpJ3zpk-5MzBR2L42eA",
+        "source_sha256": "ded3b28ad1bb2c0c42bb9b680e3e29bcfbcdcefc44a6fa78b4126f16c525833b",
+        "target_digest": "df65c93f3c942746afc72d10b4fec2fc181252f1618f59480c8ef3d8ab444aec"
+      },
       "source": {
         "authors": [
           "Jason I. Brown",
@@ -35,7 +59,7 @@
         "revision": "ced45db61838ec830624c5dd88335f7b6ad6f2ae",
         "sha256": "ded3b28ad1bb2c0c42bb9b680e3e29bcfbcdcefc44a6fa78b4126f16c525833b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "df65c93f3c942746afc72d10b4fec2fc181252f1618f59480c8ef3d8ab444aec"
     }
   }
